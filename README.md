@@ -17,7 +17,7 @@ A full-stack web application developed as a Senior Capstone Project to streamlin
 ## Setup & Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone [https://github.com](https://github.com/andy72daugherty/college-football-team-portal.git)
    ```
 2. Open `appsettings.json` and update the `ConnectionStrings` and `Smtp` configuration sections with your local SQL Server instance and SMTP settings.
 3. Apply the database schema / Entity Framework migrations to initialize the SQL database.
