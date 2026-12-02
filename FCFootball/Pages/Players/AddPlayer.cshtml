@@ -1,6 +1,7 @@
 ﻿@page
 @model FCFootball.Pages.Players.AddPlayerModel
 @{
+    var isLoggedIn = ViewContext.HttpContext.Session.GetString("LoggedIn") == "true";
 }
 
 <h1>Add Player</h1>
@@ -8,55 +9,88 @@
 <label>Message:</label>
 <label style="color: @Model.MessageColor">@Model.Message</label>
 
-<br /><br />
+<br />
+<br />
 
 <form method="post" enctype="multipart/form-data">
+    <table>
 
-	<table>
+        <tr>
+            <td><label asp-for="Player.FirstName">First Name:</label></td>
+            <td><input asp-for="Player.FirstName" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.FirstName">First Name:</label></td>
-			<td><input asp-for="Player.FirstName" class="form-control"/></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.LastName">Last Name:</label></td>
+            <td><input asp-for="Player.LastName" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.LastName">Last Name:</label></td>
-			<td><input asp-for="Player.LastName" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.Height">Height:</label></td>
+            <td><input asp-for="Player.Height" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.Height">Height:</label></td>
-			<td><input asp-for="Player.Height" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.Weight">Weight:</label></td>
+            <td><input asp-for="Player.Weight" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.Weight">Weight:</label></td>
-			<td><input asp-for="Player.Weight" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.Position">Position:</label></td>
+            <td><input asp-for="Player.Position" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.Position">Position:</label></td>
-			<td><input asp-for="Player.Position" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.Number">Jersey Number:</label></td>
+            <td><input asp-for="Player.Number" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="Player.Number">Jersey Number:</label></td>
-			<td><input asp-for="Player.Number" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.HighSchool">High School:</label></td>
+            <td><input asp-for="Player.HighSchool" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td><label asp-for="PlayerImage">Image:</label></td>
-			<td><input asp-for="PlayerImage" type="file" class="form-control" /></td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.City">City:</label></td>
+            <td><input asp-for="Player.City" class="form-control" /></td>
+        </tr>
 
-		<tr>
-			<td></td>
-			<td>
-				<input asp-page-handler="Add" type="submit" class="btn btn-submit form-control w-100" value="Add Player to Roster" />
-				<a asp-page="CancelPlayer">Cancel</a>
-			</td>
-		</tr>
+        <tr>
+            <td><label asp-for="Player.State">State:</label></td>
+            <td>
+                <select asp-for="Player.State" asp-items="Model.StateList" class="form-control">
+                    <option value="">-- Select State --</option>
+                </select>
+            </td>
+        </tr>
 
-	</table>
+        <tr>
+            <td><label asp-for="Player.Bio">Bio:</label></td>
+            <td><input asp-for="Player.Bio" class="form-control" /></td>
+        </tr>
 
+        <tr>
+            <td><label asp-for="Player.AcademicYear">Academic Year:</label></td>
+            <td><input asp-for="Player.AcademicYear" class="form-control" /></td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="Player.RosterYear">Roster Year:</label></td>
+            <td><input asp-for="Player.RosterYear" class="form-control" /></td>
+        </tr>
+
+        <tr>
+            <td><label asp-for="PlayerImage">Image:</label></td>
+            <td><input asp-for="PlayerImage" type="file" class="form-control" /></td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td>
+                <input asp-page-handler="Add" type="submit" class="btn btn-submit form-control w-100" value="Add Player to Roster" />
+                <a asp-page="CancelPlayer">Cancel</a>
+            </td>
+        </tr>
+
+    </table>
 </form>

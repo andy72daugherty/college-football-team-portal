@@ -67,7 +67,7 @@ public class MaintainGameStatsModel : PageModel
                 RushTd = gs.RushTd,
                 RecYds = gs.RecYds,
                 RecTd = gs.RecTd,
-                Opponent = g.Opponent
+                Opponent = g.Opponent.SchoolName
             });
         // Retrieve the rows for display.
         ResultIList = await ResultIQueryable.ToListAsync();

@@ -80,7 +80,7 @@ public class MaintainPlayerStatsModel : PageModel
                 RecYds = ps.RecYds,
                 RecTd = ps.RecTd,
                 GameID = g.GameID,
-                Opponent = g.Opponent
+                Opponent = g.Opponent.SchoolName
             });
         // Retrieve the rows for display.
         ResultIList = await ResultIQueryable.ToListAsync();

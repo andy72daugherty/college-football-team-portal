@@ -1,0 +1,63 @@
+﻿@page
+@model FCFootball.Pages.Opponents.MaintainOpponentsModel
+@{
+    var isLoggedIn = ViewContext.HttpContext.Session.GetString("LoggedIn") == "true";
+}
+
+<h1>Opponents</h1>
+
+@if (isLoggedIn)
+{
+    <label>Message:</label>
+    <label style="color: @Model.MessageColor">@Model.Message</label>
+}
+
+<br />
+
+<table class="table">
+    <thead>
+        <tr>
+            @if (isLoggedIn)
+            {
+                <td><a asp-page="AddOpponent" class="btn btn-maintain btn-add">Add</a></td>
+            }
+            <th><label>Opponent</label></th>
+            <th><label>Location</label></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ResultIList)
+        {
+            <tr>
+
+                @if (isLoggedIn)
+                {
+
+                    <td>
+                        <a asp-page="ModifyOpponent" asp-route-intOpponentID="@item.OpponentID" class="btn btn-maintain btn-modify">Modify</a>
+                        <a asp-page="DeleteOpponent" asp-route-intOpponentID="@item.OpponentID" class="btn btn-maintain btn-delete" onclick="return confirm('Are you sure you want to delete this item? Click OK to delete it. Click Cancel to keep it.')">Delete</a>
+                    </td>
+
+                }
+
+
+                <td>
+                    <img src="~/images/@item.Image" class="player-image" alt="[Opponent Image]" />
+                    <a href="@item.Website" target="_blank" class="opponent-link">
+                        @item.SchoolName @item.Mascot
+                    </a>
+                </td>
+
+
+
+
+                <td>
+                    <label>@item.Address</label>,
+                    <label>@item.City</label>,
+                    <label>@item.State</label>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

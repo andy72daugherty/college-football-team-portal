@@ -21,8 +21,10 @@ namespace FCFootball.Models
         public virtual DbSet<Player> Player { get; set; } = null!;
         public virtual DbSet<PlayerStat> PlayerStats { get; set; } = null!;
         public virtual DbSet<Staff> Staff { get; set; } = null!;
+		public virtual DbSet<Opponent> Opponent { get; set; } = null!;
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+
+		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
@@ -40,12 +42,17 @@ namespace FCFootball.Models
 
                 entity.Property(e => e.Date).HasColumnType("datetime");
 
-                entity.Property(e => e.Opponent).HasMaxLength(50);
-
                 entity.Property(e => e.Result)
                     .HasMaxLength(3)
                     .IsUnicode(false);
-            });
+
+				entity.HasOne(d => d.Opponent)
+	                .WithMany(p => p.Game)
+	                .HasForeignKey(d => d.OpponentID)
+	                .OnDelete(DeleteBehavior.Cascade)
+	                .HasConstraintName("FK_Game_Opponent");
+
+			});
 
             modelBuilder.Entity<GameStat>(entity =>
             {

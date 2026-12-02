@@ -13,6 +13,11 @@ form td {       /* Spacing for input fields */
     padding-right: 10px;
 }
 
+select option:first-child {
+    text-align: center;
+}
+
+
 table {
     border-collapse: collapse;
     table-layout: auto;
@@ -105,3 +110,13 @@ html {
     margin: 0;
     padding: 0;
 }
+
+.opponent-link {
+    color: #0066cc; /* Word-style light blue */
+    text-decoration: underline; /* Always underline */
+    cursor: pointer; /* Makes it feel like a link */
+}
+
+    .opponent-link:hover {
+        color: #004999; /* Darker on hover */
+    }

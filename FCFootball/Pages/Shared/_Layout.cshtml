@@ -48,6 +48,12 @@
                         @if (Context.Session.GetString("LoggedIn") == "true")
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/Opponents/MaintainOpponents">Opponents</a>
+                            </li>
+                        }
+                        @if (Context.Session.GetString("LoggedIn") == "true")
+                        {
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-page="/LogOut">Log Out</a>
                             </li>
                         }
@@ -71,7 +77,7 @@
         </nav>
     </header>
     <div class="container">
-        <main role="main" class="pb-3">
+        <main role="main" style="padding-bottom: 6rem;">
             @RenderBody()
         </main>
     </div>

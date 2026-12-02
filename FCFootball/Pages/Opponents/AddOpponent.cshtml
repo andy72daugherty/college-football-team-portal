@@ -1,0 +1,62 @@
+﻿@page
+@model FCFootball.Pages.Opponents.AddOpponentModel
+@{
+}
+
+<h1>Add Opponent</h1>
+
+<label>Message:</label>
+<label style="color: @Model.MessageColor">@Model.Message</label>
+
+<br /><br />
+
+<form method="post" enctype="multipart/form-data">
+
+	<table>
+
+		<tr>
+			<td><label asp-for="Opponent.SchoolName">School Name:</label></td>
+			<td><input asp-for="Opponent.SchoolName" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Opponent.Mascot">Mascot:</label></td>
+			<td><input asp-for="Opponent.Mascot" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Opponent.City">City:</label></td>
+			<td><input asp-for="Opponent.City" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Opponent.State">State:</label></td>
+			<td><input asp-for="Opponent.State" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Opponent.Address">Address:</label></td>
+			<td><input asp-for="Opponent.Address" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Opponent.Website">Website Link:</label></td>
+			<td><input asp-for="Opponent.Website" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="OpponentImage">Image:</label></td>
+			<td><input asp-for="OpponentImage" type="file" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td></td>
+			<td>
+				<input asp-page-handler="Add" type="submit" class="btn btn-submit form-control w-100" value="Add Opponent" />
+				<a asp-page="CancelOpponent">Cancel</a>
+			</td>
+		</tr>
+
+	</table>
+
+</form>

@@ -18,8 +18,12 @@
 	<table>
 
 		<tr>
-			<td><label asp-for="Game.Opponent">Opponent:</label></td>
-			<td><input asp-for="Game.Opponent" class="form-control" /></td>
+			<td><label asp-for="Game.OpponentID">Opponent:</label></td>
+			<td>
+				<select asp-for="Game.OpponentID" asp-items="Model.OpponentList" class="form-control">
+					<option value="">-- Select Opponent --</option>
+				</select>
+			</td>
 		</tr>
 
 		<tr>

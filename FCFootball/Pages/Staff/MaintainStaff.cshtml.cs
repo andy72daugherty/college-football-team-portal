@@ -24,6 +24,7 @@ public class MaintainStaffModel : PageModel
         public string? Image;
         public string? EmailAddress;
         public string? Role;
+        public bool? IsApproved;
     }
 
     private IQueryable<Result> ResultIQueryable;
@@ -47,7 +48,8 @@ public class MaintainStaffModel : PageModel
         // Define the database query.
         ResultIQueryable = (
             from s in FCFootballContext.Staff
-            orderby s.LastName
+			where s.IsApproved == true
+			orderby s.LastName
             select new Result
             {
                 LastName = s.LastName,

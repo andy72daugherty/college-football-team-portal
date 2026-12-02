@@ -1,5 +1,7 @@
 using FCFootball.Models;
 using Microsoft.EntityFrameworkCore;
+using FCFootball.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,8 @@ builder.Services.AddDbContext<FCFootballContext>(options => options
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddSingleton<SmtpEmailService>();
 
 var app = builder.Build();
 

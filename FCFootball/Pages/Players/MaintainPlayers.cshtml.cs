@@ -7,33 +7,44 @@ namespace FCFootball.Pages.Players;
 
 public class MaintainPlayersModel : PageModel
 {
-    public string MessageColor;
-    public string Message;
+	public string MessageColor;
+	public string Message;
 
-    private readonly FCFootballContext FCFootballContext;
-    public MaintainPlayersModel(FCFootballContext SPC)
-    {
-        FCFootballContext = SPC;
-    }
+	private readonly FCFootballContext FCFootballContext;
 
-    public class Result
-    {
-        public string? FirstName;
-        public string? LastName;
-        public byte? Number;
-        public int? PlayerID;
-        public string? Image;
-        public string? Height;
-        public short? Weight;
-        public string? Position;
-    }
+	public MaintainPlayersModel(FCFootballContext SPC)
+	{
+		FCFootballContext = SPC;
+	}
 
-    private IQueryable<Result> ResultIQueryable;
-    public IList<Result> ResultIList;
+	public class Result
+	{
+		public string? FirstName;
+		public string? LastName;
+		public byte? Number;
+		public int? PlayerID;
+		public string? Image;
+		public string? Height;
+		public short? Weight;
+		public string? Position;
+		public string? AcademicYear;
+		public string? City;
+		public string? State;
+		public string? HighSchool;
+		public string? Bio;
+		public int? RosterYear;
+	}
 
-    public async Task OnGetAsync()
-    {
-		// Set the message.
+	[BindProperty(SupportsGet = true)]
+	public int? SelectedYear { get; set; }
+
+	public List<int> AvailableYears { get; set; } = new();
+	private IQueryable<Result> ResultIQueryable;
+	public IList<Result> ResultIList;
+
+	public async Task OnGetAsync()
+	{
+		// Set the message
 		if (TempData["strMessage"] == null)
 		{
 			TempData["strMessageColor"] = "Green";
@@ -45,22 +56,43 @@ public class MaintainPlayersModel : PageModel
 			Message = TempData["strMessage"].ToString();
 		}
 
-		// Define the database query.
+		// Get available roster years
+		AvailableYears = await FCFootballContext.Player
+			.Select(p => p.RosterYear)
+			.Distinct()
+			.OrderByDescending(y => y)
+			.ToListAsync();
+
+		// Default to most recent year
+		if (SelectedYear == null && AvailableYears.Count > 0)
+		{
+			SelectedYear = AvailableYears.First();
+		}
+
+		// Define the database query
 		ResultIQueryable = (
-            from p in FCFootballContext.Player
-            orderby p.Number
-            select new Result
-            {
-                Image = p.Image,
-                Number = p.Number,
-                FirstName = p.FirstName,
-                LastName = p.LastName,
-                PlayerID = p.PlayerID,
-                Height = p.Height,
-                Weight = p.Weight,
-                Position = p.Position
-            });
-        // Retrieve the rows for display.
-        ResultIList = await ResultIQueryable.ToListAsync();
-    }
+			from p in FCFootballContext.Player
+			where p.RosterYear == SelectedYear
+			orderby p.Number
+			select new Result
+			{
+				Image = p.Image,
+				Number = p.Number,
+				FirstName = p.FirstName,
+				LastName = p.LastName,
+				PlayerID = p.PlayerID,
+				Height = p.Height,
+				Weight = p.Weight,
+				Position = p.Position,
+				AcademicYear = p.AcademicYear,
+				HighSchool = p.HighSchool,
+				Bio = p.Bio,
+				City = p.City,
+				State = p.State,
+				RosterYear = p.RosterYear
+			});
+
+		// Retrieve the rows for display
+		ResultIList = await ResultIQueryable.ToListAsync();
+	}
 }

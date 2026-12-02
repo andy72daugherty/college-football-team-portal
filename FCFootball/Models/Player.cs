@@ -18,6 +18,13 @@ namespace FCFootball.Models
         public string? Position { get; set; }
         public byte? Number { get; set; }
         public string? Image { get; set; }
+        public string? HighSchool { get; set; }
+        public string? City { get; set; }
+        public string? State { get; set; }
+        public string? Bio { get; set; }
+        public string? AcademicYear { get; set; }
+		public int RosterYear { get; set; }
+
 
 		public virtual ICollection<PlayerStat> PlayerStats { get; set; }
     }

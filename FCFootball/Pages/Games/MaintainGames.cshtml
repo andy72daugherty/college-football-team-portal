@@ -6,6 +6,16 @@
 
 <h1>Schedule</h1>
 
+<form method="get" class="mb-3">
+    <label for="SelectedYear"><strong>Viewing Season:</strong></label>
+    <select asp-for="SelectedYear"
+            asp-items="@(new SelectList(Model.AvailableYears, Model.SelectedYear))"
+            onchange="this.form.submit()"
+            class="form-select d-inline w-auto ms-2">
+    </select>
+</form>
+
+
 @if (isLoggedIn)
 {
 <label>Message:</label>
@@ -43,7 +53,12 @@
                         <a asp-page="DeleteGame" asp-route-intGameID="@item.GameID" class="btn btn-maintain btn-delete" onclick="return confirm('Are you sure you want to delete this item? Click OK to delete it. Click Cancel to keep it.')">Delete</a>
                 </td>
                 }
-                <td><label>@item.Opponent</label></td>
+                <td>
+                    <img src="~/images/@item.Image" class="player-image" alt="[Opponent Image]" />
+                    <a href="@item.Website" target="_blank" class="opponent-link">
+                        @item.SchoolName @item.Mascot
+                    </a>
+                </td>
                 <td><label>@item.Date</label></td>
                 <td><label>@item.TeamScore - @item.OpponentScore</label></td>
                 <td><label>@item.Result</label></td>

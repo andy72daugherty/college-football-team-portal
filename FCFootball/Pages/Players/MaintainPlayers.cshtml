@@ -6,6 +6,16 @@
 
 <h1>Roster</h1>
 
+<form method="get" class="mb-3">
+    <label for="SelectedYear"><strong>Viewing Roster Year:</strong></label>
+    <select asp-for="SelectedYear"
+            asp-items="@(new SelectList(Model.AvailableYears, Model.SelectedYear))"
+            onchange="this.form.submit()"
+            class="form-select d-inline w-auto ms-2">
+    </select>
+</form>
+
+
 @if (isLoggedIn)
 {
 <label>Message:</label>
@@ -26,6 +36,10 @@
             <th><label>Height</label></th>
             <th><label>Weight</label></th>
             <th><label>Position</label></th>
+            <th><label>Year</label></th>
+            <th><label>Hometown</label></th>
+            <th><label>High School</label></th>
+            <th><label>Bio</label></th>
         </tr>
     </thead>
     <tbody>
@@ -47,20 +61,40 @@
                 </td>
                 
                 <td>
-                    <img src="~/images/@item.Image" class="player-image" alt="Player Image" />
-                    <label>@item.FirstName</label >
+                    <img src="~/images/@(string.IsNullOrEmpty(item.Image) ? "FCLogo.png" : item.Image)" class="player-image" alt="Player Image" />
+                    <label>@item.FirstName</label>
                     <label>@item.LastName</label>
                 </td>
 
-            <td>
+                <td>
                     <label>@item.Height</label>
-            </td>
-            <td>
+                </td>
+
+                <td>
                     <label>@item.Weight</label>
-            </td>
+                </td>
+
                 <td>
                     <label>@item.Position</label>
                 </td>
+
+                <td>
+                    <label>@item.AcademicYear</label>
+                </td>
+
+                <td>
+                    <label>@item.City</label>,
+                    <label>@item.State</label>
+                </td>
+
+                <td>
+                    <label>@item.HighSchool</label>
+                </td>
+
+                <td>
+                    <label>@item.Bio</label>
+                </td>
+
             </tr>
         }
     </tbody>

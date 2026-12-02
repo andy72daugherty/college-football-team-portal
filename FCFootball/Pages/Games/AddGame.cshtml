@@ -8,15 +8,21 @@
 <label>Message:</label>
 <label style="color: @Model.MessageColor">@Model.Message</label>
 
-<br /><br />
+<br />
+<br />
 
 <form method="post">
 
 	<table>
 		<tr>
-			<td><label asp-for="Game.Opponent">Opponent:</label></td>
-			<td><input asp-for="Game.Opponent" class="form-control" /></td>
+			<td><label asp-for="Game.OpponentID">Opponent:</label></td>
+			<td>
+				<select asp-for="Game.OpponentID" asp-items="Model.OpponentList" class="form-control">
+					<option value="">-- Select Opponent --</option>
+				</select>
+			</td>
 		</tr>
+
 
 		<tr>
 			<td><label asp-for="Game.Date">Date:</label></td>
@@ -25,15 +31,10 @@
 
 		<tr>
 			<td><label asp-for="Game.Home">Location:</label></td>
-
 			<td>
-			<input asp-for="Game.Home" checked type="radio"
-				value="True" /> Home
-				
+				<input asp-for="Game.Home" checked type="radio" value="True" /> Home
 				&nbsp;&nbsp;
-
-			<input asp-for="Game.Home" type="radio"
-				value="False" /> Away
+				<input asp-for="Game.Home" type="radio" value="False" /> Away
 			</td>
 		</tr>
 
@@ -53,13 +54,17 @@
 		</tr>
 
 		<tr>
+			<td><label asp-for="Game.SeasonYear">Season Year:</label></td>
+			<td><input asp-for="Game.SeasonYear" class="form-control" /></td>
+		</tr>
+
+		<tr>
 			<td></td>
 			<td>
 				<input asp-page-handler="Add" type="submit" class="btn btn-submit form-control w-100" value="Add Game to Schedule" />
 				<a asp-page="CancelGame">Cancel</a>
 			</td>
 		</tr>
-
 	</table>
 
 </form>

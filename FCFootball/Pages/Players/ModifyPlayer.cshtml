@@ -8,8 +8,7 @@
 <label>Message:</label>
 <label style="color: @Model.MessageColor">@Model.Message</label>
 
-<br />
-<br />
+<br /><br />
 
 <form method="post" enctype="multipart/form-data">
 
@@ -47,6 +46,41 @@
 			<td><label asp-for="Player.Number">Jersey Number:</label></td>
 			<td><input asp-for="Player.Number" class="form-control" /></td>
 		</tr>
+
+		<tr>
+			<td><label asp-for="Player.HighSchool">High School:</label></td>
+			<td><input asp-for="Player.HighSchool" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Player.City">City:</label></td>
+			<td><input asp-for="Player.City" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Player.State">State:</label></td>
+			<td>
+				<select asp-for="Player.State" asp-items="Model.StateList" class="form-control">
+					<option value="">-- Select State --</option>
+				</select>
+			</td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Player.Bio">Bio:</label></td>
+			<td><input asp-for="Player.Bio" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Player.AcademicYear">Academic Year:</label></td>
+			<td><input asp-for="Player.AcademicYear" class="form-control" /></td>
+		</tr>
+
+		<tr>
+			<td><label asp-for="Player.RosterYear">Roster Year:</label></td>
+			<td><input asp-for="Player.RosterYear" class="form-control" /></td>
+		</tr>
+
 
 		<tr>
 			<td><label asp-for="PlayerImage">Image:</label></td>

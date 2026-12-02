@@ -12,14 +12,17 @@ namespace FCFootball.Models
         }
 
         public int GameID { get; set; }
-        public string? Opponent { get; set; }
-        public DateTime? Date { get; set; }
+		public int OpponentID { get; set; }
+		public virtual Opponent Opponent { get; set; } = null!;
+		public DateTime? Date { get; set; }
         public bool? Home { get; set; }
         public string? Result { get; set; }
         public byte? TeamScore { get; set; }
         public byte? OpponentScore { get; set; }
+		public int SeasonYear { get; set; }
 
-        public virtual ICollection<GameStat> GameStats { get; set; }
+
+		public virtual ICollection<GameStat> GameStats { get; set; }
         public virtual ICollection<PlayerStat> PlayerStats { get; set; }
     }
 }

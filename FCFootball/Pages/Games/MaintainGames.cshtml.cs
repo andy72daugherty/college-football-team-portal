@@ -18,21 +18,28 @@ public class MaintainGamesModel : PageModel
 
     public class GameResult
     {
-        public string? Opponent;
+        public string? SchoolName;
+        public string? Mascot;
+        public string? Image;
         public DateTime? Date;
         public bool? Home;
         public int? GameID;
         public byte? TeamScore;
         public byte? OpponentScore;
         public string? Result;
+        public string? Website;
+        public int? SeasonYear;
     }
 
+    [BindProperty(SupportsGet = true)]
+    public int? SelectedYear { get; set; }
+
+    public List<int> AvailableYears { get; set; } = new();
     private IQueryable<GameResult> ResultIQueryable;
     public IList<GameResult> ResultIList;
 
     public async Task OnGetAsync()
     {
-
         // Set the message.
         if (TempData["strMessage"] == null)
         {
@@ -45,22 +52,41 @@ public class MaintainGamesModel : PageModel
             Message = TempData["strMessage"].ToString();
         }
 
-        // Define the database query.
+        // Get distinct season years from the Game table
+        AvailableYears = await FCFootballContext.Game
+            .Select(g => g.SeasonYear)
+            .Distinct()
+            .OrderByDescending(y => y)
+            .ToListAsync();
+
+        // Default to most recent year if not provided
+        if (SelectedYear == null && AvailableYears.Count > 0)
+        {
+            SelectedYear = AvailableYears.First();
+        }
+
+        // Define the filtered database query
         ResultIQueryable = (
             from g in FCFootballContext.Game
+            join o in FCFootballContext.Opponent on g.OpponentID equals o.OpponentID
+            where g.SeasonYear == SelectedYear
             orderby g.Date
             select new GameResult
             {
-                Opponent = g.Opponent,
+                SchoolName = o.SchoolName,
+                Mascot = o.Mascot,
+                Image = o.Image,
+                Website = o.Website,
                 Date = g.Date,
                 Home = g.Home,
                 GameID = g.GameID,
                 TeamScore = g.TeamScore,
                 OpponentScore = g.OpponentScore,
-                Result = g.Result
+                Result = g.Result,
+                SeasonYear = g.SeasonYear
             });
-        // Retrieve the rows for display.
-        ResultIList = await ResultIQueryable.ToListAsync();
 
+        // Load the games to be displayed
+        ResultIList = await ResultIQueryable.ToListAsync();
     }
 }
